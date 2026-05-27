@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ADITYA OSINT </> </title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ---------------------- */
+/* ENHANCED BLUE MATRIX STYLING  */
+/* ---------------------- */
+:root {
+  --primary: #00a6ff;
+  --primary-dark: #0077cc;
+  --secondary: #00ffcc;
+  --accent: #0066ff;
+  --dark-bg: #0a0a14;
+  --card-bg: rgba(16, 22, 36, 0.8);
+  --text: #ffffff;
+  --text-secondary: #b0c7ff;
+  --border: #1a3a5f;
+  --success: #00ff88;
+  --error: #ff3366;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--dark-bg);
+  color: var(--text);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ---------------------- */
+/* ADVANCED MATRIX EFFECTS  */
+/* ---------------------- */
+
+.matrix-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.matrix-column {
+  position: absolute;
+  top: -100px;
+  width: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: matrix-fall linear infinite;
+}
+
+.matrix-char {
+  color: var(--primary);
+  font-family: monospace;
+  font-size: 16px;
+  opacity: 0;
+  animation: matrix-fade 1.5s linear infinite;
+  text-shadow: 0 0 5px var(--primary), 0 0 10px var(--primary);
+}
+
+@keyframes matrix-fall {
+  0% { transform: translateY(-100px); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes matrix-fade {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: rgba(0, 166, 255, 0.7);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary);
+  animation: floatUp linear infinite;
+  z-index: 1;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(100vh) scale(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-20vh) scale(1.3);
+    opacity: 0;
+  }
+}
+
+.matrix-line {
+  position: absolute;
+  width: 2px;
+  height: 80px;
+  background: linear-gradient(180deg, transparent, var(--primary), transparent);
+  opacity: 0.7;
+  animation: fallMatrix linear infinite;
+  z-index: 1;
+}
+
+@keyframes fallMatrix {
+  0% { transform: translateY(-120px); }
+  100% { transform: translateY(110vh); }
+}
+
+.glow-center {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(0, 166, 255, 0.15), transparent 70%);
+  transform: translate(-50%, -50%);
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------------------- */
+/* ENHANCED WEBSITE UI */
+/* ---------------------- */
+
+.container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+}
+
+.header { 
+  text-align: center; 
+  margin-bottom: 40px; 
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(16, 22, 36, 0.7);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.logo { 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  gap: 15px; 
+  margin-bottom: 15px; 
+}
+
+.logo-icon { 
+  font-size: 2.5rem; 
+  color: var(--primary); 
+  filter: drop-shadow(0 0 5px var(--primary));
+}
+
+.logo-text {
+  font-size: 2.2rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 10px rgba(0, 166, 255, 0.5);
+}
+
+.tagline { 
+  color: var(--text-secondary); 
+  font-size: 1.1rem; 
+  margin-bottom: 10px; 
+}
+
+.owner {
+  color: var(--secondary);
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.search-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border);
+  margin-bottom: 30px;
+  transition: all 0.3s ease;
+}
+
+.search-card:hover {
+  box-shadow: 0 15px 40px rgba(0, 166, 255, 0.2);
+  border-color: var(--primary);
+}
+
+.search-title { 
+  font-size: 1.5rem; 
+  margin-bottom: 20px; 
+  color: var(--primary); 
+  text-align: center; 
+  text-shadow: 0 0 5px rgba(0, 166, 255, 0.5);
+}
+
+.input-group { 
+  display: flex; 
+  gap: 10px; 
+  margin-bottom: 20px; 
+}
+
+input {
+  flex: 1;
+  padding: 15px 20px;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 10px rgba(0, 166, 255, 0.3);
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #000;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 166, 255, 0.4);
+}
+
+.search-hint {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* Results */
+.result-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 30px;
+  border: 1px solid var(--border);
+  display: none;
+  animation: fadeIn 0.5s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.result-header { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  margin-bottom: 20px; 
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 15px;
+}
+
+.result-title { 
+  color: var(--primary); 
+  font-size: 1.3rem; 
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.result-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.result-content { 
+  background: rgba(0, 0, 0, 0.3); 
+  padding: 20px; 
+  border-radius: 10px; 
+  max-height: 400px; 
+  overflow-y: auto; 
+  font-family: monospace;
+  border: 1px solid var(--border);
+}
+
+.result-content pre { 
+  white-space: pre-wrap; 
+  color: var(--text); 
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  gap: 20px;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(0, 166, 255, 0.3);
+  border-top: 4px solid var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.footer { 
+  margin-top: 30px; 
+  text-align: center; 
+  color: var(--text-secondary); 
+  font-size: 0.9rem; 
+  padding: 15px;
+  border-radius: 10px;
+  background: rgba(16, 22, 36, 0.7);
+  border: 1px solid var(--border);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .input-group {
+    flex-direction: column;
+  }
+  
+  .result-header {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+  
+  .result-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Advanced Matrix Background -->
+<div class="matrix-bg" id="matrixBg"></div>
+
+<!-- Blue Lighting Glow -->
+<div class="glow-center"></div>
+
+<!-- Background particle generator -->
+<script>
+// Create matrix columns
+function createMatrixColumns() {
+  const matrixBg = document.getElementById('matrixBg');
+  const chars = "01010101010101010101010101ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$+-*/=%\"'#&_(),.;:?!\\|{}<>[]^~";
+  
+  // Calculate number of columns based on screen width
+  const columnCount = Math.floor(window.innerWidth / 20);
+  
+  for (let i = 0; i < columnCount; i++) {
+    const column = document.createElement('div');
+    column.classList.add('matrix-column');
+    
+    // Randomize column position
+    column.style.left = `${(i / columnCount) * 100}%`;
+    
+    // Randomize animation duration and delay
+    const duration = 15 + Math.random() * 20;
+    const delay = Math.random() * 5;
+    column.style.animationDuration = `${duration}s`;
+    column.style.animationDelay = `${delay}s`;
+    
+    // Create characters in the column
+    const charCount = 20 + Math.floor(Math.random() * 20);
+    for (let j = 0; j < charCount; j++) {
+      const char = document.createElement('div');
+      char.classList.add('matrix-char');
+      char.textContent = chars[Math.floor(Math.random() * chars.length)];
+      
+      // Randomize character animation delay
+      char.style.animationDelay = `${Math.random() * 2}s`;
+      
+      column.appendChild(char);
+    }
+    
+    matrixBg.appendChild(column);
+  }
+}
+
+// Create floating particles
+for (let i = 0; i < 60; i++) {
+    let p = document.createElement("div");
+    p.classList.add("particle");
+
+    let size = Math.random() * 6 + 3;
+    p.style.width = size + "px";
+    p.style.height = size + "px";
+
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.animationDuration = Math.random() * 5 + 4 + "s";
+    p.style.animationDelay = Math.random() * 5 + "s";
+
+    document.body.appendChild(p);
+}
+
+// Create matrix lines
+for (let i = 0; i < 30; i++) {
+    let line = document.createElement("div");
+    line.classList.add("matrix-line");
+
+    line.style.left = Math.random() * 100 + "vw";
+    line.style.height = Math.random() * 80 + 40 + "px";
+
+    line.style.animationDuration = Math.random() * 3 + 3 + "s";
+    line.style.animationDelay = Math.random() * 3 + "s";
+
+    document.body.appendChild(line);
+}
+
+// Initialize matrix columns
+createMatrixColumns();
+</script>
+
+<!-- ---------------------- -->
+<!-- ENHANCED WEBSITE  -->
+<!-- ---------------------- -->
+
+<div class="container">
+    <div class="header">
+        <div class="logo">
+            <div class="logo-icon">🔍</div>
+            <div class="logo-text">ADITYA OSINT <\></div>
+        </div>
+        <p class="tagline">Advanced OSINT Lookup Tool</p>
+        <p class="owner">By Aditya </> </p>
+    </div>
+
+    <div class="search-card">
+        <h2 class="search-title">Mobile Number Lookup</h2>
+        <div class="input-group">
+            <input type="text" id="mobile" placeholder="Enter Mobile Number (e.g., 9976543210)">
+            <button onclick="lookup()">
+                <span>🔍</span> Search
+            </button>
+        </div>
+        <p class="search-hint">Enter a 10-digit mobile number</p>
+    </div>
+
+    <div class="result-card" id="result"></div>
+
+    <div class="footer">
+        <p>Aditya OSINT Tool © @Aditya</p>
+    </div>
+</div>
+
+<script>
+async function lookup() {
+    const term = document.getElementById("mobile").value.trim();
+    if (!term || !/^\d{10}$/.test(term)) {
+        alert("Please enter a valid 10-digit number");
+        return;
+    }
+
+    const resultDiv = document.getElementById("result");
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = `
+        <div class="loading">
+            <div class="loading-spinner"></div>
+            <p>Scanning databases for information...</p>
+        </div>
+    `;
+
+    // API Added Here
+    let url = `http://69.62.84.105:9879/api/search?num=${term}`;
+
+    try {
+        let res = await fetch(url);
+        let data = await res.json();
+
+        resultDiv.innerHTML = `
+            <div class="result-header">
+                <h3 class="result-title">
+                    <span>📱</span> Lookup Results for ${term}
+                </h3>
+                <div class="result-actions">
+                    <button onclick="exportData()">📥 Export</button>
+                    <button onclick="clearResults()">🗑️ Clear</button>
+                </div>
+            </div>
+            <div class="result-content">
+                <pre>${JSON.stringify(data, null, 2)}</pre>
+            </div>
+        `;
+    } catch (e) {
+        resultDiv.innerHTML = `
+            <div class="result-header">
+                <h3 class="result-title">Error</h3>
+                <div class="result-actions">
+                    <button onclick="clearResults()">🗑️ Clear</button>
+                </div>
+            </div>
+            <div class="result-content">
+                <p style="color: var(--error);">Failed to fetch data. Please try again later.</p>
+            </div>
+        `;
+    }
+}
+
+function exportData() {
+    const resultDiv = document.getElementById("result");
+    const pre = resultDiv.querySelector('pre');
+    if (!pre) return;
+    
+    const data = pre.textContent;
+    const blob = new Blob([data], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `osint-lookup-${document.getElementById("mobile").value}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+}
+
+function clearResults() {
+    const resultDiv = document.getElementById("result");
+    resultDiv.style.display = 'none';
+    resultDiv.innerHTML = '';
+    document.getElementById("mobile").value = '';
+}
+
+// Add Enter key functionality
+document.getElementById("mobile").addEventListener("keypress", function(event) {
+    if (event.key === "Enter") {
+        lookup();
+    }
+});
+</script>
+
+</body>
+</html>
